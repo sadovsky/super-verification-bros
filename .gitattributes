@@ -1,1 +1,4 @@
 *.fm2 -text
+*.pads -text
+*.pads2 -text
+*.cert -text

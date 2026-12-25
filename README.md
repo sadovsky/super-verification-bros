@@ -84,6 +84,10 @@ Play `out/no-p2.fm2` and `out/no-pause.fm2` the same way. `check.py` must say `N
 | `no-p2.fm2` | controller 2 is never pressed | 3451 | the game hangs in World 1 |
 | `no-pause.fm2` | the pause (rows 3385 to 3430) is cut out | 3386 | the third brick hit still works, but the sound counters hold the wrong bytes and the game hangs |
 
+## Certificates
+
+[certificates/](certificates/README.md) holds three claims about the run that Rattletoads' checker accepts: World 8, the ending mode and the finished ending text, each after 4,246 frames. `scripts/certificates.py` checks them and runs the controls.
+
 ## How it works
 
 In World 1-2, three kills in one frame, a coin, the timer and a broken brick put 86 bytes into a 63-byte list of screen updates at `$0301`. The overflow changes the length of the next list, so a column of level tiles is written too far along and leaves `$47` in `$03EE`, the brick slot number, which should only be 0 or 1. The next brick hit uses that slot: its state byte lands on `$6D`, Mario’s screen number, the game pulls him back to the left edge, and the slot number flips to `$46`. On the third hit, the height where Mario hits the brick is written to `$D7` + `$46`, which wraps around within the first 256 bytes and sets `$1D`, Mario’s state, to `$40`. The game’s jump routine doesn’t check its range, reads far past a table of four entries and jumps to `$1804`, a mirror of RAM address `$0004`. The bytes there branch to the sound counters at `$07B9`, most of them stopped by the pause. Three of them read `20 17 19`, or `JSR $1917`, a mirror of `$0117`, where the game keeps the X positions of the floating score numbers. Mario’s kills have left `28 0F 72 1F 40` there: `PLP`, `SLO $1F72`, `RTI`. The undocumented `SLO` shifts `$0772`, the game’s current task, from 3 to 6, past the end of another table of four, so from then on the game runs code at `$06FC` once per frame. That byte and the next hold the buttons of controllers 1 and 2, and a zero follows, so controller 1 supplies the opcode and controller 2 the address. Seven frames enter `ASL $008C`, `ASL $008D`, `INC $0087`, `ASL $001D`, `JMP ($008C)`, `ASL $0086` and `JMP ($0086)`. The first jump reaches `$82A0`, in the title screen’s world select, which sets World 8. The second reaches `$82EE`, in the middle of an instruction in the start-game code, and runs on into `INC $0770`, which takes the game from playing (1) to the ending (2).
@@ -96,7 +100,7 @@ In World 1-2, three kills in one frame, a coin, the timer and a broken brick put
 
 ## Limits
 
-- This is a replay in emulators, not a proof.
+- The five replays are tests, not a proof. The [certificates](certificates/README.md) prove the result for Rattletoads' model of the console, not for a real one. Rattletoads is by one of the authors of everybitplayed.
 - The scripts were tested on one computer: Mesen, FCEUmm and Rattletoads on Linux, FCEUX and BizHawk on Windows. For BizHawk, a script answered the two windows that ask for the game.
 - We did not try it on a real console. Lysenko's notes say that he has not either.
 - That every one of the kills, the coin and the timer is needed follows from counting bytes. We did not test it by removing them one by one.
@@ -111,6 +115,6 @@ In World 1-2, three kills in one frame, a coin, the timer and a broken brick put
 
 ## Licenses
 
-- `movie/mario-3416.fm2` is Mikola Lysenko's, under his MIT license in [movie/LICENSE](movie/LICENSE).
+- `movie/mario-3416.fm2` and the button files made from it in `certificates/` are Mikola Lysenko's, under his MIT license in [movie/LICENSE](movie/LICENSE).
 - Our scripts, trace and text are under the MIT license in [LICENSE](LICENSE).
 - The game and the pictures from it belong to Nintendo and are not covered by either license.

@@ -1,0 +1,15 @@
+# Replay certificate (spec/specs/Replay.antt, valid, with controller 2 per RP9): Super Mario Bros. (NES, mapper 0),
+# credits warp by Mikola Lysenko, runs/mario-3416.fm2 of github.com/mikolalysenko/ratnes at a9a27f96 (MIT),
+# file sha256 1bf7fefecce9ec603baccada5c25d371f4add1404445a85749592ff40ba11d4e.
+# Trace: the movie without its first line (Reset command, no buttons), so entry k is movie frame k+1. Cut after entry 4245.
+# $0770 = 02: OperMode = 2: victory mode. The three files mario-3416-*.cert share trace and frame count.
+# The ROM is commercial and not committed; its header is plain iNES (bytes 7-15 zero).
+rom ../smb-ines1.nes
+sha256 f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de
+pads mario-3416.pads
+pads_sha256 d5f14aa668e0e1fc55158ad8f618bba24b381a700c095da1396ce20141dc9114
+pads2 mario-3416.pads2
+pads2_sha256 53f5034c6728485358598da9f200d8425fd8a76d63b11e4b6e6a6c5efddb6ab3
+frames 4246
+address 0770
+value 02
