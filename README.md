@@ -2,7 +2,24 @@
 
 Checks of Mikola Lysenko's 56.8-second Super Mario Bros. run in five emulators, and a trace of how it works.
 
-**The glitch and the run are Lysenko's work.** His movie, `mario-3416.fm2`, is published in [ratnes](https://github.com/mikolalysenko/ratnes). It reaches the ending from World 1-2, 3,416 frames after the first press of Start. Ours is only the check and the explanation: AI agents (Claude) under human direction replayed his movie and traced why it works. [The page on everybitplayed](https://everybitplayed.com/nes/credits-warp/) explains it step by step, without the jargon.
+**The glitch and the run are Lysenko's work.** His movie, `mario-3416.fm2`, is published in [ratnes](https://github.com/mikolalysenko/ratnes). It reaches the ending from World 1-2, 3,416 frames after the first press of Start. Ours is only the check and the explanation: AI agents (Claude) under human direction replayed his movie and traced why it works.
+
+## The explanation
+
+- **[Video: the run explained, in five minutes](https://www.youtube.com/watch?v=tmgtPCGKOYQ).** Narrated, with both controllers on screen.
+- **[Website: how the run works, step by step](https://everybitplayed.com/nes/credits-warp/).** Without the jargon. You can step through the seven frames and press the buttons of both controllers yourself.
+- **[Website: how the whole game works](https://everybitplayed.com/nes/library/super-mario-bros/).** Our notes on Super Mario Bros.
+
+## Lysenko's posts
+
+- **[His page about this run](https://github.com/mikolalysenko/ratnes/blob/main/runs/README.md#1-super-mario-bros--mario-3416fm2-3416-frames-056839)**, with the movie file.
+- His posts on X, December 24, 2026. They show earlier, slower versions, not the run checked here:
+  - ["now with actual text"](https://x.com/MikolaLysenko/status/2135938856042000781), the first run with the ending text
+  - ["now this one is good"](https://x.com/MikolaLysenko/status/2136059339370873132), the ending from World 1-2
+  - ["sub 1 minute credits"](https://x.com/MikolaLysenko/status/2136069235290055025), under a minute
+- [Which AI he used](https://x.com/MikolaLysenko/status/2135943369876533740): "ensemble of models but mostly claude 5.6"
+
+## Repeat the checks
 
 With your own copy of the game you can repeat every check here. The game is not included. Not affiliated with or endorsed by Nintendo.
 
