@@ -101,7 +101,7 @@ In World 1-2, three kills in one frame, a coin, the timer and a broken brick put
 ## Limits
 
 - The five replays are tests, not a proof. The [certificates](certificates/README.md) prove the result for Rattletoads' model of the console, not for a real one. Rattletoads is by one of the authors of everybitplayed.
-- The scripts were tested on one computer: Mesen, FCEUmm and Rattletoads on Linux, FCEUX and BizHawk on Windows. For BizHawk, a script answered the two windows that ask for the game.
+- The scripts were tested on one computer: Mesen, FCEUmm and Rattletoads on Linux, FCEUX and BizHawk on Windows. For BizHawk, a script answered the two windows that ask for the game. In two of those runs it got stuck on a "File not found" message, which we closed by hand; both runs then finished normally.
 - We did not try it on a real console. Lysenko's notes say that he has not either.
 - That every one of the kills, the coin and the timer is needed follows from counting bytes. We did not test it by removing them one by one.
 - The memory hashes come from our Mesen replay, so they show agreement between emulators, not correctness.
