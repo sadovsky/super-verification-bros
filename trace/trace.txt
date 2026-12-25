@@ -1,0 +1,79 @@
+frame  address  old>new  by      what
+
+Score numbers: the distance of each beaten enemy from the left edge of the screen
+2992  $0117   $00>$7C    $DA21   score number 1
+3004  $0119   $00>$72    $DA21   score number 3
+3052  $0117   $7C>$28    $DA21   score number 1
+3160  $0118   $71>$79    $DA21   score number 2
+3336  $011B   $00>$40    $DA21   score number 5
+3336  $011A   $00>$1F    $DA21   score number 4
+3336  $0118   $79>$0F    $DA21   score number 2
+
+Overflow: too many lines in the list of things to draw
+3341  $0300   $00>$05    $8F5B   length of the first list (room for 63 bytes)
+3341  $0300   $05>$0E    $8F5B   length of the first list (room for 63 bytes)
+3341  $0300   $0E>$13    $8F5B   length of the first list (room for 63 bytes)
+3341  $0300   $13>$1C    $8F5B   length of the first list (room for 63 bytes)
+3341  $0300   $1C>$21    $8F5B   length of the first list (room for 63 bytes)
+3341  $0300   $21>$2A    $8F5B   length of the first list (room for 63 bytes)
+3342  $0300   $2A>$2F    $8F5B   length of the first list (room for 63 bytes)
+3342  $0300   $2F>$38    $8F5B   length of the first list (room for 63 bytes)
+3342  $0300   $38>$3E    $8F5B   length of the first list (room for 63 bytes)
+3343                     $BCFA   Mario hits a brick; brick number in use: $01
+3343  $0340   $00>$9C    $8AE7   length of the second list, which holds the next level column
+3343  $0300   $3E>$48    $863F   length of the first list (room for 63 bytes)
+3343  $0300   $48>$4D    $8F5B   length of the first list (room for 63 bytes)
+3343  $0300   $4D>$56    $8F5B   length of the first list (room for 63 bytes)
+3343  $03EE   $01>$00    $BD80   which brick was hit (should be 0 or 1)
+3343  $03EE   $00>$47    $88FD   which brick was hit (should be 0 or 1)
+3343  $0340   $9C>$B9    $894D   length of the second list, which holds the next level column
+
+Second brick: Mario is thrown to the left edge
+3378                     $BCFA   Mario hits a brick; brick number in use: $47
+3378  $006D   $03>$12    $BCFA   the screen of the level Mario is on
+3378  $03EE   $47>$46    $BD80   which brick was hit
+3379  $0086   $CE>$CF    $BF40   Mario's position across
+3379  $0086   $CF>$63    $B01A   Mario's position across
+3379  $006D   $12>$03    $B021   the screen of the level Mario is on
+
+Pause
+3385  $0776   $00>$81    $81C2   pause flag
+3386  $07B9                      sound counters $07B9-$07BF: 07 01 02 00 20 17 19 (when the pause starts)
+3429  $0776   $81>$01    $81C2   pause flag
+3430  $0776   $01>$80    $81C2   pause flag
+3431  $07B9                      sound counters $07B9-$07BF: 07 01 00 00 20 17 19 (when it ends)
+
+Third brick
+3448                     $BCFA   Mario hits a brick; brick number in use: $46
+3448  $001D   $01>$40    $BD6A   what Mario is doing
+3448  $03EE   $46>$47    $BD80   which brick was hit
+
+The jump into memory
+3449  $07B9                      sound counters $07B9-$07BF: 07 01 17 00 20 17 19 (at the jump; $07BB still counts)
+3449                     $1804   runs from memory: 50 B3 04
+3449                     $17B9   runs from memory: 07 01 17
+3449                     $17BB   runs from memory: 17 00 20
+3449                     $17BD   runs from memory: 20 17 19
+3449                     $1917   runs from memory: 28 0F 72
+3449                     $1918   runs from memory: 0F 72 1F
+3449  $0772   $03>$06    $1918   which part of the game is running; the list has only 0 to 3
+3449                     $191B   runs from memory: 40 74 00
+
+Seven frames of typing, and two jumps into the title screen's code
+3450                     $06FC   runs from memory: 0E 8C 00
+3450  $008C   $D0>$A0    $06FC   first jump address, low half
+3451                     $06FC   runs from memory: 0E 8D 00
+3451  $008D   $C1>$82    $06FC   first jump address, high half
+3452                     $06FC   runs from memory: EE 87 00
+3452  $0087   $81>$82    $06FC   second jump address, high half
+3453                     $06FC   runs from memory: 0E 1D 00
+3453  $001D   $40>$80    $06FC   what Mario is doing
+3454                     $06FC   runs from memory: 6C 8C 00
+3454                     $82A0   the jump arrives here
+3454  $075F   $00>$07    $830E   world, counted from 0
+3455                     $06FC   runs from memory: 0E 86 00
+3455  $0086   $77>$EE    $06FC   second jump address, low half
+3456                     $06FC   runs from memory: 6C 86 00
+3456                     $82EE   the jump arrives here
+3456  $0770   $01>$02    $82F2   mode: 1 is play, 2 is the ending
+3456  $0772   $06>$00    $82FD   which part of the game is running
